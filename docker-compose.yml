@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+
+  web:
+    build: .
+    container_name: flask_web
+    ports:
+      - "5001:5000"
+    depends_on:
+      - redis
+    networks:
+      - app-network
+    volumes:
+      - ./:/app
+    environment:
+      - FLASK_ENV=development
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis_cache
+    ports:
+      - "6379:6379"
+    networks:
+      - app-network
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  redis-data:
